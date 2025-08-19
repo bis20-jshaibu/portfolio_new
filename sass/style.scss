@@ -1,0 +1,31 @@
+//custom variables
+$primary: #c29938;
+$light:#fbf5e5;
+
+.about-section {
+    background-image: url('../images/bg2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 4rem 0; // optional spacing
+  }
+  
+//import functions and variables
+@import '../node_modules/bootstrap/scss/_functions';
+@import '../node_modules/bootstrap/scss/_variables';
+
+$custom-theme-colors: (
+  "altlight": #f2ebfa,
+  "altdark": #522192,
+  "peach": #ffcba4,
+  "deeppeach": #ffb385
+);
+
+
+$theme-colors: map-merge($theme-colors, $custom-theme-colors);
+
+
+//import bootstrap
+@import '../../node_modules/bootstrap/scss/bootstrap';
+
+//@import '../node_modules/bootstrap/scss/bootstrap';

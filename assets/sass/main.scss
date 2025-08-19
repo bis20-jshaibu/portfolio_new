@@ -1,0 +1,74 @@
+// Load Sass's map module
+@use "sass:map";
+
+// Load Bootstrap's functions
+@use "../../node_modules/bootstrap/scss/functions";
+
+// Define custom theme colors
+$custom-theme-colors: (
+  "altlight": #f2ebfa,
+  "altdark": #522192,
+  "beige": #ffcba4,
+  "deeppeach": #ffb385,
+  "graylight": #f0f0f0,
+  "gray": #6c757d
+);
+
+// Merge custom colors into theme colors
+$my-theme-colors: map.merge(
+  (
+    "primary": #c29938,
+    "light": #fbf5e5
+  ),
+  $custom-theme-colors
+);
+
+// Load Bootstrap with the merged colors
+@use "../../node_modules/bootstrap/scss/bootstrap" with (
+  $theme-colors: $my-theme-colors
+);
+
+// Global styles
+body {
+  font-size: 1.2rem;
+  font-family: "Times New Roman", Times, serif;
+}
+
+// ===============================
+// Navbar Custom Styles
+// ===============================
+
+/* Gold nav links */
+/* Ensure navbar stays dark */
+.navbar {
+  background-color: #212529 !important; /* Bootstrap dark color */
+}
+
+/* Ensure footer is dark */
+footer {
+  background-color: #212529 !important; /* Bootstrap dark color */
+  color: #c29938; /* Gold text */
+}
+
+.navbar .nav-link {
+  color: #c29938 !important;   // gold
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: #f5d77a !important;   // lighter gold on hover
+}
+
+/* Gold brand name */
+.navbar .navbar-brand {
+  color: #c29938 !important;
+  font-weight: bold;
+}
+
+/* Optional: gold toggler icon */
+.navbar-dark .navbar-toggler {
+  border-color: #c29938;
+}
+.navbar-dark .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(194,153,56, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}

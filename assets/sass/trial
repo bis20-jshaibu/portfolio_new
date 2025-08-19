@@ -1,0 +1,38 @@
+// Load Sass's map module
+@use "sass:map";
+
+// Load Bootstrap's functions
+@use "../../node_modules/bootstrap/scss/functions";
+
+
+
+// Define custom theme colors
+$custom-theme-colors: (
+  "altlight": #f2ebfa,
+  "altdark": #522192,
+  "beige": #ffcba4,
+  "deeppeach": #ffb385,
+  "graylight": #f0f0f0,
+  "gray": #6c757d
+  
+);
+
+// Merge custom colors into theme colors
+$my-theme-colors: map.merge(
+  (
+    "primary": #c29938,
+    "light": #fbf5e5
+  ),
+  $custom-theme-colors
+);
+
+// Load Bootstrap with the merged colors
+@use "../../node_modules/bootstrap/scss/bootstrap" with (
+  $theme-colors: $my-theme-colors
+);
+
+
+body {
+  font-size: 1.2rem;
+  font-family: "Times New Roman", Times, serif;
+}
